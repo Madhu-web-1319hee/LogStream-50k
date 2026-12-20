@@ -6,8 +6,7 @@ About
 LogStream 50K is a browser-based log monitoring application that loads 50,000 initial log entries and displays new logs in real time.
 
 Live Demo
-
-https://madhu-web-1319hee.github.io/LogStream-50K/
+https://madhu-web-1319hee.github.io/LogStream-50k/
 
 GitHub Repository
 https://github.com/Madhu-web-1319hee/LogStream-50k
