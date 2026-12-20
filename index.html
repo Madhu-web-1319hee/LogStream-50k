@@ -111,7 +111,7 @@ function applyFilters() {
 
   filteredLogs = logs.filter(log =>
     (level === "ALL" || log.level === level) &&
-    (!keyword || (log.message+" "+log.source+" "+log.level).toLowerCase().includes(keyword))
+    (!keyword || log.message.toLowerCase().includes(keyword))
   );
 
   findMatches();
@@ -125,7 +125,7 @@ function findMatches() {
 
   if(keyword) {
     filteredLogs.forEach((log,index) => {
-      if((log.message+" "+log.source+" "+log.level).toLowerCase().includes(keyword)) {
+      if(log.message.toLowerCase().includes(keyword)) {
         matches.push(index);
       }
     });
