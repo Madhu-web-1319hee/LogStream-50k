@@ -255,12 +255,24 @@ function goToMatch(direction) {
 
   const target = matches[matchPosition];
 
-  terminal.scrollTo({
-    top: target * ROW_HEIGHT,
-    behavior: "auto"
-  });
+  const visibleCount = Math.min(
+    MAX_NODES,
+    Math.ceil(terminal.clientHeight / ROW_HEIGHT) + 16
+  );
 
+  const maxScroll = Math.max(
+    0,
+    filteredLogs.length * ROW_HEIGHT - terminal.clientHeight
+  );
+
+  const targetScroll = Math.min(
+    Math.max(0, target * ROW_HEIGHT),
+    maxScroll
+  );
+
+  terminal.scrollTop = targetScroll;
   pinnedToBottom = false;
+
   render();
 
   document.getElementById("matchInfo").textContent =
