@@ -163,7 +163,10 @@ function render() {
   const start = Math.min(Math.max(0, firstVisible - 8), maxStart);
   const end = Math.min(filteredLogs.length, start + visibleCount);
 
-  space.style.height = (filteredLogs.length * ROW_HEIGHT) + "px";
+  space.style.height = Math.max(
+  terminal.clientHeight,
+  filteredLogs.length * ROW_HEIGHT
+) + "px";
   space.innerHTML = "";
 
   const fragment = document.createDocumentFragment();
