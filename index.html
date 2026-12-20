@@ -245,17 +245,23 @@ searchInput.addEventListener("input", () => {
 });
 
 function goToMatch(direction) {
-  if(!matches.length) return;
+  if (!matches.length) return;
 
-  matchPosition = (matchPosition + direction + matches.length) % matches.length;
+  matchPosition =
+    (matchPosition + direction + matches.length) % matches.length;
+
   const target = matches[matchPosition];
 
-  terminal.scrollTop = target * ROW_HEIGHT;
+  terminal.scrollTo({
+    top: target * ROW_HEIGHT,
+    behavior: "auto"
+  });
+
   pinnedToBottom = false;
-  scheduleRender();
+  render();
 
   document.getElementById("matchInfo").textContent =
-    "Match " + (matchPosition+1) + " of " + matches.length;
+    "Match " + (matchPosition + 1) + " of " + matches.length;
 }
 
 document.getElementById("next").addEventListener("click", () => goToMatch(1));
