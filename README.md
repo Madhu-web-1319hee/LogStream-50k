@@ -10,8 +10,7 @@ Live Demo
 https://madhu-web-1319hee.github.io/LogStream-50K/
 
 GitHub Repository
-
-https://github.com/Madhu-web-1319hee/LogStream-50K
+https://github.com/Madhu-web-1319hee/LogStream-50k
 
 Features
 
